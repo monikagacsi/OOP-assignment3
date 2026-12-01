@@ -1,5 +1,4 @@
 import java.awt.*;
-import java.awt.geom.Point2D;
 
 public abstract class Car implements Movable{
         private final int nrDoors;
@@ -7,9 +6,9 @@ public abstract class Car implements Movable{
         private Color color;
         private final String modelName;
         private double currentSpeed;
-        protected double x;
-        protected double y;
-        protected String direction = "North";
+        private double x;
+        private double y;
+        private Direction direction = Direction.NORTH;
     
 
     
@@ -40,7 +39,9 @@ public abstract class Car implements Movable{
      return currentSpeed;
     }
     public void setCurrentSpeed(double speed){
-        if (speed>=0) {currentSpeed= speed;}
+        if (speed < 0) {currentSpeed = 0;}
+        else if (speed > enginePower) {currentSpeed = enginePower;}
+        else {currentSpeed = speed;}
     }
     public void startEngine() {
         currentSpeed = 0.1;
@@ -50,7 +51,7 @@ public abstract class Car implements Movable{
         }
     public double getX() { return x;}
     public double getY() { return y;}
-    public Point2D getPosition() {return new Point2D.Double(getX(), getY());}
+    public Direction getDirection() { return direction;}
     public void setPosition(double x, double y) {this.x = x; this.y =y;}
 
 
@@ -75,17 +76,18 @@ public abstract class Car implements Movable{
     @Override
     public void move(){
         switch (direction){
-                case "North":
-                y = currentSpeed + y;
+                case Direction.NORTH:
+                x += currentSpeed;
+                y -= currentSpeed;
                 break;
-                case "South":
-                y = y - currentSpeed;
+                case Direction.SOUTH:
+                y -= currentSpeed;
                 break;
-                case "West":
-                x = x - currentSpeed;
+                case Direction.WEST:
+                x -= currentSpeed;
                 break;
-                case "East":
-                x = currentSpeed + x;
+                case Direction.EAST:
+                x += currentSpeed;
                 break; 
         }
     }
@@ -93,17 +95,14 @@ public abstract class Car implements Movable{
     @Override 
     public void turnLeft(){
         switch (direction){
-            case "North":
-            direction = "West";
+            case Direction.NORTH:
+            direction = direction.left();
             break;
-            case "West":
-            direction = "South";
+            case Direction.SOUTH:
+            direction = Direction.EAST;
             break;
-            case "South":
-            direction = "East";
-            break;
-            case "East":
-            direction = "North";
+            case Direction.EAST:
+            direction = Direction.NORTH;
             break;
         }
     }
@@ -111,17 +110,17 @@ public abstract class Car implements Movable{
     @Override 
     public void turnRight(){
         switch (direction){
-            case "North":
-            direction = "East";
+            case Direction.NORTH:
+            direction = Direction.EAST;
             break;
-            case "East":
-            direction = "South";
+            case Direction.EAST:
+            direction = Direction.SOUTH;
             break;
-            case "South":
-            direction = "West";
+            case Direction.SOUTH:
+            direction = Direction.WEST;
             break;
-            case "West":
-            direction = "North";
+            case Direction.WEST:
+            direction = Direction.NORTH;
             break;
         }
     }

@@ -43,7 +43,7 @@ public class CarTest {
         volvo.gas(1);
         volvo.turnRight();
         volvo.move();
-        boolean result = volvo.x == 1.25 && volvo.y == 0;
+        boolean result = volvo.getX() == 1.25 && volvo.getY() == 0;
         reportResult("turnRight + move increases x only", result);
     }
 
@@ -53,7 +53,7 @@ public class CarTest {
         volvo.gas(2);
         volvo.move();
         volvo.turnLeft();
-        boolean result = volvo.x == 0 && volvo.y == 0 && volvo.direction.equals("West");
+        boolean result = volvo.getX() == 0 && volvo.getY() == 0 && volvo.getDirection().equals(Direction.WEST);
         reportResult("move North then turnLeft: position unchanged, now facing West", result);
     }
 
