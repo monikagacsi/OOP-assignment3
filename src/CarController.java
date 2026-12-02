@@ -1,123 +1,78 @@
-import javax.swing.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.function.Consumer;
 
-/*
- * This class represents the Controller part in the MVC pattern.
- * Its responsibilities are to listen to the View and responds in a appropriate manner by
- * modifying the model state and the updating the view.
- */
+//Controls all cars
 
-public class CarController implements Movable, Turbo {
-    private CarView frame;
-    private ArrayList<Car> cars = new ArrayList<>();
+public class CarController implements Movable,Turbo{
+    private static final double MAX_X = 700;
+    private static final double MAX_Y = 500;
 
-    public CarController() {
-        this.cars = new ArrayList<>();
+    private final ArrayList<Car> cars = new ArrayList<>();
+
+    public void addCar(Car car) { cars.add(car); }
+
+    public List<Car> getCars() { return Collections.unmodifiableList(cars); }
+
+    private void forEachCar(Consumer<Car> action) {
+        for (Car car : cars) {
+            action.accept(car);
+        }
     }
 
-    public void addCar(Car car) {
-        cars.add(car);
-    }
-
-    public void setView(CarView view) {
-        this.frame = view;
-    }
-
-    public void startTimer() {
-    }
-
-    /* Each step, the TimerListener moves all cars in the list and tells the
-     * view to update its images. TODO Change this method to your needs.
-     */
-    private void checkBoundary(Car car) {
+     private void checkBoundary(Car car) {
         double x = car.getX();
         double y = car.getY();
-        if (x < 0 || x > 760 || y < 0 || y > 500) {
+         if (x < 0 || x > MAX_X || y < 0 || y > MAX_Y) {
             car.stopEngine();
-            car.setPosition(Math.max(0, Math.min(x, 700)), Math.max(0, Math.min(y, 500)));
+            car.setPosition(
+                    Math.max(0, Math.min(x, MAX_X)),
+                    Math.max(0, Math.min(y, MAX_Y)));
             car.turnRight();
             car.turnRight();
             car.startEngine();
         }
     }
 
-    public void update() {
-        for (int i = 0; i < cars.size(); i++) {
-            Car car = cars.get(i);
+    @Override
+    public void move() {
+        forEachCar(car -> {
             car.move();
             checkBoundary(car);
-            int x = (int) Math.round(car.getX());
-            int y = (int) Math.round(car.getY());
-            if (frame != null && frame.drawPanel != null) {
-                frame.drawPanel.moveit(i, x, y);
-                frame.drawPanel.revalidate();
-                frame.drawPanel.repaint();
-            }
-        }
+        });
     }
 
-    public void move() {
-        for (Car car : cars) {
-            car.move();
-        }
+    @Override
+    public void gas(double amount) { forEachCar(car -> car.gas(amount)); }
+
+    @Override
+    public void brake(double amount) { forEachCar(car -> car.brake(amount)); }
+
+    @Override
+    public void turnLeft() { forEachCar(Car::turnLeft); }
+
+    @Override
+    public void turnRight() { forEachCar(Car::turnRight); }
+
+    @Override
+    public void startEngine() { forEachCar(Car::startEngine); }
+
+    @Override
+    public void stopEngine() { forEachCar(Car::stopEngine); }
+
+    @Override
+    public void setTurboOn() {
+        forEachCar(car -> {
+            if (car instanceof Turbo turbo) turbo.setTurboOn();
+        });
     }
 
-    public void forEachCar(Runnable action) {
-        for (Car car : cars) {
-            action.run();
-        }
-    }
-    @Override 
-    void gas(double amount) {
-        double gas = ((double) amount) / 100;
-        for (Car car : cars) {
-            car.gas(gas);
-        }
-    }
-    void brake(int amount) {
-        double brake = ((double) amount) / 100;
-        for (Car car : cars) {
-            car.brake(brake);
-        }
-    }
-    @Override 
-    void turnLeft() {
-        for (Car car : cars) {
-            car.turnLeft();
-        }
-    }
-    @Override 
-    void turnRight() {
-        for (Car car : cars) {
-            car.turnRight();
-        }
-    }
-    @Override 
-    void startEngine(){
-        for (Car car : cars) {
-            car.startEngine();
-        }
-    }
-    @Override 
-    void stopEngine(){
-        for (Car car : cars) {
-            car.stopEngine();
-        }
-    }
-    void setTurboOn(){
-        for (Car car: cars) {
-            if (car instanceof Saab95) {
-                ((Saab95) car).setTurboOn();
-            }
-        }
-    }
-    void setTurboOff(){
-        for (Car car:cars) {
-            if (car instanceof Saab95) {
-                ((Saab95) car).setTurboOff();
-            }
-        }
+    @Override
+    public void setTurboOff() {
+        forEachCar(car -> {
+            if (car instanceof Turbo turbo) turbo.setTurboOff();
+        });
     }
 }
+

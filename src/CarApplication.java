@@ -1,19 +1,18 @@
 void main() {
-    // Create the controller
+    // Instance of this class
     CarController cc = new CarController();
 
-    // Create the view with the controller as both arguments
-    CarView cv = new CarView("CarSim 1.0", cc);
-    cc.setView(cv);
-
-    // Add cars in the same order to both the controller and the view
-    cc.addCar(new Volvo240());
-    cv.addCar(new Volvo240());
-
+    Volvo240 volvo = new Volvo240();
     Saab95 saab = new Saab95();
     saab.setPosition(200, 0);
+    cc.addCar(volvo);
     cc.addCar(saab);
-    cv.addCar(saab);
 
-    cc.startTimer();
+    // The view only gets the interfaces it needs (Movable and Turbo)
+    CarView view = new CarView("CarSim 1.0", cc, cc);
+    for (Car car : cc.getCars()) {
+        view.addCar(car.getModelName(), (int) car.getX(), (int) car.getY());
+    }
+
+    new TimerListener(cc, view).startTimer();
 }
