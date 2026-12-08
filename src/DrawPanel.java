@@ -2,13 +2,13 @@ import java.awt.*;
 import javax.swing.*;
 import java.awt.image.BufferedImage;
 import java.util.ArrayList;
+import java.util.List;
 
 //drawing area, remembers cars and the position per car and paints them
 
-
 public class DrawPanel extends JPanel {
     private final ArrayList<BufferedImage> carImages = new ArrayList<>();
-    private final ArrayList<Point> carPoints = new ArrayList<>();
+    private List<Car> cars = List.of();
 
     public DrawPanel(int x, int y) {
         setDoubleBuffered(true);
@@ -16,22 +16,44 @@ public class DrawPanel extends JPanel {
         setBackground(Color.green);
     }
 
-    public void addCar(String modelName, int x, int y) {
-        carImages.add(ImageLoader.load(modelName));
-        carPoints.add(new Point(x, y));
+    public void setCars(List<Car> newCars) {
+        boolean carsChanged = cars.size() != newCars.size();
+
+        if (!carsChanged) {
+            for (int i = 0; i < cars.size(); i++) {
+                if (cars.get(i) != newCars.get(i)) {
+                    carsChanged = true;
+                    break;
+                }
+            }
+        }
+
+        cars = List.copyOf(newCars);
+
+        if (carsChanged) {
+            carImages.clear();
+
+            for (Car car : cars) {
+                carImages.add(ImageLoader.load(car.getModelName()));
+            }
+        }
+
+        repaint();
     }
 
-    void moveit(int index, int x, int y) {
-        carPoints.get(index).setLocation(x, y);
-    }
 
     @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
         for (int i = 0; i < carImages.size(); i++) {
             BufferedImage image = carImages.get(i);
+            Car car = cars.get(i);
+
             if (image != null) { // image failed to load
-                g.drawImage(image, carPoints.get(i).x, carPoints.get(i).y, null);
+                int x = (int) Math.round(car.getX());
+                int y = (int) Math.round(car.getY());
+
+                g.drawImage(image, x, y, null);
             }
         }
     }

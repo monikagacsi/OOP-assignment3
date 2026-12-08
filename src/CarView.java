@@ -1,17 +1,19 @@
 import javax.swing.*;
 import java.awt.*;
+import java.util.List;
 
 /*
  The window of the MVC pattern: draw panel, spinners and buttons.
-  depends on the Movable and Turbo interfaces, never on a concrete controller.
+  depends on the Movable and Turbo interfaces, and observes CarModel for updates
  */
 
-public class CarView extends JFrame {
+public class CarView extends JFrame implements CarObserver {
     public static final int X = 800;
     public static final int Y = 800;
 
     private final Movable movable;
     private final Turbo turbo;
+    private final CarModel model;
 
     private final DrawPanel drawPanel = new DrawPanel(X, Y - 240);
 
@@ -37,23 +39,20 @@ public class CarView extends JFrame {
     JButton stopButton = new JButton("Stop all cars");
 
     // constructor
-    public CarView(String framename, Movable movable, Turbo turbo) {
+    public CarView(String framename, Movable movable, Turbo turbo, CarModel model) {
         super(framename);
         this.movable = movable;
         this.turbo = turbo;
+        this.model = model;
+
         initComponents();
-    }
-    public void addCar(String modelName, int x, int y) {
-        drawPanel.addCar(modelName, x, y);
+        update();
     }
 
-    public void updateCar(int index, int x, int y) {
-        drawPanel.moveit(index, x, y);
-    }
-
-    //redraw window
-    public void refresh() {
-        drawPanel.repaint();
+    @Override
+    public void update() {
+        List<Car> cars = model.getCars();
+        drawPanel.setCars(cars);
     }
 
     private void initComponents() {
@@ -74,7 +73,7 @@ public class CarView extends JFrame {
         gasPanel.add(gasSpinner);
         gasPanel.add(brakeLabel);
         gasPanel.add(brakeSpinner);
-        this.add(gasPanel);
+        add(gasPanel);
 
         controlPanel.setLayout(new GridLayout(2, 4));
 
@@ -85,19 +84,18 @@ public class CarView extends JFrame {
         controlPanel.add(leftButton, 4);
         controlPanel.add(rightButton, 5);
         controlPanel.setPreferredSize(new Dimension((X / 2) + 4, 200));
-        this.add(controlPanel);
+        add(controlPanel);
         controlPanel.setBackground(Color.CYAN);
-
 
         startButton.setBackground(Color.blue);
         startButton.setForeground(Color.green);
         startButton.setPreferredSize(new Dimension(X / 5 - 15, 200));
-        this.add(startButton);
+        add(startButton);
 
         stopButton.setBackground(Color.red);
         stopButton.setForeground(Color.black);
         stopButton.setPreferredSize(new Dimension(X / 5 - 15, 200));
-        this.add(stopButton);
+        add(stopButton);
     }
 
     private JSpinner createSpinner(int initial) {
@@ -126,5 +124,4 @@ public class CarView extends JFrame {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setVisible(true);
     }
-
 }
