@@ -1,0 +1,294 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Proposed MVC design" id="mvc2">
+    <mxGraphModel dx="2590" dy="1059" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2100" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;fontSize=18;fontStyle=1;align=left;" value="CarSim 0.2 – MVC design plan (Task 2)" vertex="1">
+          <mxGeometry height="30" width="900" x="20" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="bgA" parent="1" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#e1d5e7;strokeColor=#9673a6;opacity=45;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontStyle=1;fontSize=14;" value="APPLICATION" vertex="1">
+          <mxGeometry height="100" width="1970" x="20" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="bgV" parent="1" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#d5e8d4;strokeColor=#82b366;opacity=45;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontStyle=1;fontSize=14;" value="VIEW" vertex="1">
+          <mxGeometry height="800" width="580" x="20" y="165" as="geometry" />
+        </mxCell>
+        <mxCell id="bgC" parent="1" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#ffe6cc;strokeColor=#d79b00;opacity=45;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontStyle=1;fontSize=14;" value="CONTROLLER" vertex="1">
+          <mxGeometry height="800" width="400" x="590" y="165" as="geometry" />
+        </mxCell>
+        <mxCell id="bgM" parent="1" style="rounded=0;html=1;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;opacity=45;verticalAlign=top;align=left;spacingLeft=10;spacingTop=4;fontStyle=1;fontSize=14;" value="MODEL" vertex="1">
+          <mxGeometry height="930" width="950" x="1040" y="165" as="geometry" />
+        </mxCell>
+        <mxCell id="JFrame" parent="1" style="rounded=0;html=1;fontStyle=1;fillColor=#f5f5f5;strokeColor=#666666;dashed=1;whiteSpace=wrap;" value="JFrame" vertex="1">
+          <mxGeometry height="30" width="120" x="40" y="215" as="geometry" />
+        </mxCell>
+        <mxCell id="CarView" parent="1" style="swimlane;html=1;fontStyle=1;startSize=28;fillColor=#d5e8d4;strokeColor=#82b366;swimlaneFillColor=#ffffff;collapsible=0;whiteSpace=wrap;fontSize=12;" value="CarView" vertex="1">
+          <mxGeometry height="160" width="240" x="40" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="CarView_a" parent="CarView" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;" value="-drawPanel: DrawPanel&lt;br&gt;&lt;b&gt;-listener: ViewListener&lt;/b&gt;&lt;br&gt;-gasAmount: int&lt;br&gt;-brakeAmount: int" vertex="1">
+          <mxGeometry height="80" width="240" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="CarView_d" parent="CarView" style="line;strokeWidth=1;fillColor=none;strokeColor=#82b366;rotatable=0;" value="" vertex="1">
+          <mxGeometry height="8" width="240" y="108" as="geometry" />
+        </mxCell>
+        <mxCell id="CarView_m" parent="CarView" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;" value="&lt;b&gt;+setListener(ViewListener)&lt;/b&gt;&lt;br&gt;&lt;b&gt;+showCars(List&amp;lt;Car&amp;gt;)&lt;/b&gt;" vertex="1">
+          <mxGeometry height="44" width="240" y="116" as="geometry" />
+        </mxCell>
+        <mxCell id="ViewListener" parent="1" style="swimlane;html=1;fontStyle=1;startSize=44;fillColor=#d5e8d4;strokeColor=#82b366;swimlaneFillColor=#ffffff;collapsible=0;whiteSpace=wrap;fontSize=12;" value="&lt;font style=&quot;font-size:11px&quot;&gt;«interface»&lt;/font&gt;&lt;br&gt;ViewListener" vertex="1">
+          <mxGeometry height="204" width="240" x="340" y="215" as="geometry" />
+        </mxCell>
+        <mxCell id="ViewListener_d" parent="ViewListener" style="line;strokeWidth=1;fillColor=none;strokeColor=#82b366;rotatable=0;" value="" vertex="1">
+          <mxGeometry height="8" width="240" y="44" as="geometry" />
+        </mxCell>
+        <mxCell id="ViewListener_m" parent="ViewListener" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;" value="&lt;b&gt;+onGas(int percent)&lt;/b&gt;&lt;br&gt;&lt;b&gt;+onBrake(int percent)&lt;/b&gt;&lt;br&gt;&lt;b&gt;+onTurnLeft()&lt;/b&gt;&lt;br&gt;&lt;b&gt;+onTurnRight()&lt;/b&gt;&lt;br&gt;&lt;b&gt;+onStart()&lt;/b&gt;&lt;br&gt;&lt;b&gt;+onStop()&lt;/b&gt;&lt;br&gt;&lt;b&gt;+onTurboOn()&lt;/b&gt;&lt;br&gt;&lt;b&gt;+onTurboOff()&lt;/b&gt;" vertex="1">
+          <mxGeometry height="152" width="240" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="DrawPanel" parent="1" style="swimlane;html=1;fontStyle=1;startSize=28;fillColor=#d5e8d4;strokeColor=#82b366;swimlaneFillColor=#ffffff;collapsible=0;whiteSpace=wrap;fontSize=12;" value="DrawPanel" vertex="1">
+          <mxGeometry height="124" width="300" x="40" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="DrawPanel_a" parent="DrawPanel" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;" value="&lt;b&gt;-cars: List&amp;lt;Car&amp;gt;&lt;/b&gt;&lt;br&gt;-images: Map&amp;lt;String,BufferedImage&amp;gt;" vertex="1">
+          <mxGeometry height="44" width="300" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="DrawPanel_d" parent="DrawPanel" style="line;strokeWidth=1;fillColor=none;strokeColor=#82b366;rotatable=0;" value="" vertex="1">
+          <mxGeometry height="8" width="300" y="72" as="geometry" />
+        </mxCell>
+        <mxCell id="DrawPanel_m" parent="DrawPanel" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;" value="&lt;b&gt;+setCars(List&amp;lt;Car&amp;gt;)&lt;/b&gt;&lt;br&gt;#paintComponent(Graphics)" vertex="1">
+          <mxGeometry height="44" width="300" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="JPanel" parent="1" style="rounded=0;html=1;fontStyle=1;fillColor=#f5f5f5;strokeColor=#666666;dashed=1;whiteSpace=wrap;" value="JPanel" vertex="1">
+          <mxGeometry height="30" width="120" x="400" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="ImageLoader" parent="1" style="swimlane;html=1;fontStyle=1;startSize=28;fillColor=#d5e8d4;strokeColor=#82b366;swimlaneFillColor=#ffffff;collapsible=0;whiteSpace=wrap;fontSize=12;" value="ImageLoader" vertex="1">
+          <mxGeometry height="62" width="240" x="40" y="800" as="geometry" />
+        </mxCell>
+        <mxCell id="ImageLoader_d" parent="ImageLoader" style="line;strokeWidth=1;fillColor=none;strokeColor=#82b366;rotatable=0;" value="" vertex="1">
+          <mxGeometry height="8" width="240" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="ImageLoader_m" parent="ImageLoader" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;" value="+load(String): BufferedImage" vertex="1">
+          <mxGeometry height="26" width="240" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="ActionListener" parent="1" style="rounded=0;html=1;fontStyle=1;fillColor=#f5f5f5;strokeColor=#666666;dashed=1;whiteSpace=wrap;" value="ActionListener" vertex="1">
+          <mxGeometry height="30" width="140" x="620" y="215" as="geometry" />
+        </mxCell>
+        <mxCell id="TimerListener" parent="1" style="swimlane;html=1;fontStyle=1;startSize=28;fillColor=#ffe6cc;strokeColor=#d79b00;swimlaneFillColor=#ffffff;collapsible=0;whiteSpace=wrap;fontSize=12;" value="TimerListener" vertex="1">
+          <mxGeometry height="142" width="230" x="670" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="TimerListener_a" parent="TimerListener" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;" value="-delay: int&lt;br&gt;-timer: Timer&lt;br&gt;&lt;b&gt;-controller: CarController&lt;/b&gt;" vertex="1">
+          <mxGeometry height="62" width="230" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="TimerListener_d" parent="TimerListener" style="line;strokeWidth=1;fillColor=none;strokeColor=#d79b00;rotatable=0;" value="" vertex="1">
+          <mxGeometry height="8" width="230" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="TimerListener_m" parent="TimerListener" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;" value="+startTimer()&lt;br&gt;+actionPerformed(ActionEvent)" vertex="1">
+          <mxGeometry height="44" width="230" y="98" as="geometry" />
+        </mxCell>
+        <mxCell id="CarController" parent="1" style="swimlane;html=1;fontStyle=1;startSize=28;fillColor=#ffe6cc;strokeColor=#d79b00;swimlaneFillColor=#ffffff;collapsible=0;whiteSpace=wrap;fontSize=12;" value="CarController" vertex="1">
+          <mxGeometry height="304" width="330" x="620" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="CarController_a" parent="CarController" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;" value="&lt;b&gt;-cars: List&amp;lt;Car&amp;gt;&lt;/b&gt;&lt;br&gt;&lt;b&gt;-maxX: double&lt;/b&gt;&lt;br&gt;&lt;b&gt;-maxY: double&lt;/b&gt;&lt;br&gt;&lt;b&gt;-view: CarView&lt;/b&gt;" vertex="1">
+          <mxGeometry height="80" width="330" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="CarController_d" parent="CarController" style="line;strokeWidth=1;fillColor=none;strokeColor=#d79b00;rotatable=0;" value="" vertex="1">
+          <mxGeometry height="8" width="330" y="108" as="geometry" />
+        </mxCell>
+        <mxCell id="CarController_m" parent="CarController" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;" value="+addCar(Car)&lt;br&gt;&lt;b&gt;+tick()&lt;/b&gt;&lt;br&gt;&lt;b&gt;+onGas(int percent)&lt;/b&gt;&lt;br&gt;&lt;b&gt;+onBrake(int percent)&lt;/b&gt;&lt;br&gt;&lt;b&gt;+onTurnLeft()&lt;/b&gt;&lt;br&gt;&lt;b&gt;+onTurnRight()&lt;/b&gt;&lt;br&gt;&lt;b&gt;+onStart()&lt;/b&gt;&lt;br&gt;&lt;b&gt;+onStop()&lt;/b&gt;&lt;br&gt;&lt;b&gt;+onTurboOn()&lt;/b&gt;&lt;br&gt;&lt;b&gt;+onTurboOff()&lt;/b&gt;" vertex="1">
+          <mxGeometry height="188" width="330" y="116" as="geometry" />
+        </mxCell>
+        <mxCell id="Movable" parent="1" style="swimlane;html=1;fontStyle=1;startSize=44;fillColor=#dae8fc;strokeColor=#6c8ebf;swimlaneFillColor=#ffffff;collapsible=0;whiteSpace=wrap;fontSize=12;" value="&lt;font style=&quot;font-size:11px&quot;&gt;«interface»&lt;/font&gt;&lt;br&gt;Movable" vertex="1">
+          <mxGeometry height="186" width="220" x="1060" y="215" as="geometry" />
+        </mxCell>
+        <mxCell id="Movable_d" parent="Movable" style="line;strokeWidth=1;fillColor=none;strokeColor=#6c8ebf;rotatable=0;" value="" vertex="1">
+          <mxGeometry height="8" width="220" y="44" as="geometry" />
+        </mxCell>
+        <mxCell id="Movable_m" parent="Movable" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;" value="+move()&lt;br&gt;+turnLeft()&lt;br&gt;+turnRight()&lt;br&gt;+gas(double)&lt;br&gt;+brake(double)&lt;br&gt;+startEngine()&lt;br&gt;+stopEngine()" vertex="1">
+          <mxGeometry height="134" width="220" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="Turbo" parent="1" style="swimlane;html=1;fontStyle=1;startSize=44;fillColor=#dae8fc;strokeColor=#6c8ebf;swimlaneFillColor=#ffffff;collapsible=0;whiteSpace=wrap;fontSize=12;" value="&lt;font style=&quot;font-size:11px&quot;&gt;«interface»&lt;/font&gt;&lt;br&gt;Turbo" vertex="1">
+          <mxGeometry height="96" width="220" x="1740" y="215" as="geometry" />
+        </mxCell>
+        <mxCell id="Turbo_d" parent="Turbo" style="line;strokeWidth=1;fillColor=none;strokeColor=#6c8ebf;rotatable=0;" value="" vertex="1">
+          <mxGeometry height="8" width="220" y="44" as="geometry" />
+        </mxCell>
+        <mxCell id="Turbo_m" parent="Turbo" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;" value="+setTurboOn()&lt;br&gt;+setTurboOff()" vertex="1">
+          <mxGeometry height="44" width="220" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="Car" parent="1" style="swimlane;html=1;fontStyle=1;startSize=44;fillColor=#dae8fc;strokeColor=#6c8ebf;swimlaneFillColor=#ffffff;collapsible=0;whiteSpace=wrap;fontSize=12;" value="&lt;font style=&quot;font-size:11px&quot;&gt;«abstract»&lt;/font&gt;&lt;br&gt;&lt;i&gt;Car&lt;/i&gt;" vertex="1">
+          <mxGeometry height="374" width="360" x="1080" y="468" as="geometry" />
+        </mxCell>
+        <mxCell id="Car_a" parent="Car" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;" value="-nrDoors: int&lt;br&gt;-enginePower: double&lt;br&gt;-modelName: String&lt;br&gt;-currentSpeed: double&lt;br&gt;-x: double&lt;br&gt;-y: double&lt;br&gt;-direction: Direction" vertex="1">
+          <mxGeometry height="134" width="360" y="44" as="geometry" />
+        </mxCell>
+        <mxCell id="Car_d" parent="Car" style="line;strokeWidth=1;fillColor=none;strokeColor=#6c8ebf;rotatable=0;" value="" vertex="1">
+          <mxGeometry height="8" width="360" y="178" as="geometry" />
+        </mxCell>
+        <mxCell id="Car_m" parent="Car" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;" value="+gas(double)&lt;br&gt;+brake(double)&lt;br&gt;+move()&lt;br&gt;+turnLeft()&lt;br&gt;+turnRight()&lt;br&gt;+startEngine()&lt;br&gt;+stopEngine()&lt;br&gt;&lt;b&gt;+handleEdge(maxX: double, maxY: double)&lt;/b&gt;&lt;br&gt;#speedFactor(): double {abstract}&lt;br&gt;+getters / setters" vertex="1">
+          <mxGeometry height="188" width="360" y="186" as="geometry" />
+        </mxCell>
+        <mxCell id="Direction" parent="1" style="swimlane;html=1;fontStyle=1;startSize=44;fillColor=#dae8fc;strokeColor=#6c8ebf;swimlaneFillColor=#ffffff;collapsible=0;whiteSpace=wrap;fontSize=12;" value="&lt;font style=&quot;font-size:11px&quot;&gt;«enum»&lt;/font&gt;&lt;br&gt;Direction" vertex="1">
+          <mxGeometry height="212" width="200" x="1490" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="Direction_a" parent="Direction" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;" value="NORTH&lt;br&gt;EAST&lt;br&gt;SOUTH&lt;br&gt;WEST" vertex="1">
+          <mxGeometry height="80" width="200" y="44" as="geometry" />
+        </mxCell>
+        <mxCell id="Direction_d" parent="Direction" style="line;strokeWidth=1;fillColor=none;strokeColor=#6c8ebf;rotatable=0;" value="" vertex="1">
+          <mxGeometry height="8" width="200" y="124" as="geometry" />
+        </mxCell>
+        <mxCell id="Direction_m" parent="Direction" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;" value="+dx(): int&lt;br&gt;+dy(): int&lt;br&gt;+left(): Direction&lt;br&gt;+right(): Direction" vertex="1">
+          <mxGeometry height="80" width="200" y="132" as="geometry" />
+        </mxCell>
+        <mxCell id="Volvo240" parent="1" style="swimlane;html=1;fontStyle=1;startSize=28;fillColor=#dae8fc;strokeColor=#6c8ebf;swimlaneFillColor=#ffffff;collapsible=0;whiteSpace=wrap;fontSize=12;" value="Volvo240" vertex="1">
+          <mxGeometry height="88" width="240" x="1060" y="950" as="geometry" />
+        </mxCell>
+        <mxCell id="Volvo240_a" parent="Volvo240" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;" value="-trimFactor: double {static}" vertex="1">
+          <mxGeometry height="26" width="240" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="Volvo240_d" parent="Volvo240" style="line;strokeWidth=1;fillColor=none;strokeColor=#6c8ebf;rotatable=0;" value="" vertex="1">
+          <mxGeometry height="8" width="240" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="Volvo240_m" parent="Volvo240" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;" value="#speedFactor(): double" vertex="1">
+          <mxGeometry height="26" width="240" y="62" as="geometry" />
+        </mxCell>
+        <mxCell id="Saab95" parent="1" style="swimlane;html=1;fontStyle=1;startSize=28;fillColor=#dae8fc;strokeColor=#6c8ebf;swimlaneFillColor=#ffffff;collapsible=0;whiteSpace=wrap;fontSize=12;" value="Saab95" vertex="1">
+          <mxGeometry height="124" width="220" x="1740" y="950" as="geometry" />
+        </mxCell>
+        <mxCell id="Saab95_a" parent="Saab95" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;" value="-turboOn: boolean" vertex="1">
+          <mxGeometry height="26" width="220" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="Saab95_d" parent="Saab95" style="line;strokeWidth=1;fillColor=none;strokeColor=#6c8ebf;rotatable=0;" value="" vertex="1">
+          <mxGeometry height="8" width="220" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="Saab95_m" parent="Saab95" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;spacingTop=2;overflow=hidden;rotatable=0;whiteSpace=nowrap;fontSize=12;" value="+setTurboOn()&lt;br&gt;+setTurboOff()&lt;br&gt;#speedFactor(): double" vertex="1">
+          <mxGeometry height="62" width="220" y="62" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="CarView" style="endArrow=block;endFill=0;endSize=14;html=1;edgeStyle=none;rounded=0;labelBackgroundColor=#ffffff;fontSize=11;exitX=0.2500;exitY=0.0000;exitPerimeter=0;entryX=0.5000;entryY=1.0000;entryPerimeter=0;" target="JFrame" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="DrawPanel" style="endArrow=block;endFill=0;endSize=14;html=1;edgeStyle=none;rounded=0;labelBackgroundColor=#ffffff;fontSize=11;exitX=1.0000;exitY=0.4435;exitPerimeter=0;entryX=0.0000;entryY=0.5000;entryPerimeter=0;" target="JPanel" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="TimerListener" style="dashed=1;endArrow=block;endFill=0;endSize=14;html=1;edgeStyle=none;rounded=0;labelBackgroundColor=#ffffff;fontSize=11;exitX=0.2609;exitY=0.0000;exitPerimeter=0;entryX=0.7857;entryY=1.0000;entryPerimeter=0;" target="ActionListener" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="Saab95" style="endArrow=block;endFill=0;endSize=14;html=1;edgeStyle=none;rounded=0;labelBackgroundColor=#ffffff;fontSize=11;exitX=0.0000;exitY=0.4032;exitPerimeter=0;entryX=0.9000;entryY=1.0000;entryPerimeter=0;" target="Car" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1384" y="1000" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="Volvo240" style="endArrow=block;endFill=0;endSize=14;html=1;edgeStyle=none;rounded=0;labelBackgroundColor=#ffffff;fontSize=11;exitX=0.5000;exitY=0.0000;exitPerimeter=0;entryX=0.3333;entryY=1.0000;entryPerimeter=0;" target="Car" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="Car" style="dashed=1;endArrow=block;endFill=0;endSize=14;html=1;edgeStyle=none;rounded=0;labelBackgroundColor=#ffffff;fontSize=11;exitX=0.3056;exitY=0.0000;exitPerimeter=0;entryX=0.5000;entryY=1.0000;entryPerimeter=0;" target="Movable" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="Saab95" style="dashed=1;endArrow=block;endFill=0;endSize=14;html=1;edgeStyle=none;rounded=0;labelBackgroundColor=#ffffff;fontSize=11;exitX=0.5000;exitY=0.0000;exitPerimeter=0;entryX=0.5000;entryY=1.0000;entryPerimeter=0;" target="Turbo" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="CarController" style="dashed=1;endArrow=block;endFill=0;endSize=14;html=1;edgeStyle=none;rounded=0;labelBackgroundColor=#ffffff;fontSize=11;exitX=0.0909;exitY=0.0000;exitPerimeter=0;entryX=0.5000;entryY=1.0000;entryPerimeter=0;" target="ViewListener" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="650" y="450" />
+              <mxPoint x="460" y="450" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="Car" style="endArrow=open;endFill=0;endSize=10;html=1;edgeStyle=none;rounded=0;labelBackgroundColor=#ffffff;fontSize=11;exitX=1.0000;exitY=0.3476;exitPerimeter=0;entryX=0.0000;entryY=0.3774;entryPerimeter=0;" target="Direction" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="CarView" style="endArrow=open;endFill=0;endSize=10;html=1;edgeStyle=none;rounded=0;labelBackgroundColor=#ffffff;fontSize=11;exitX=1.0000;exitY=0.2500;exitPerimeter=0;entryX=0.0000;entryY=0.6127;entryPerimeter=0;" target="ViewListener" value="listener">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="CarController" style="endArrow=open;endFill=0;endSize=10;html=1;edgeStyle=none;rounded=0;labelBackgroundColor=#ffffff;fontSize=11;exitX=0.0000;exitY=0.1316;exitPerimeter=0;entryX=1.0000;entryY=0.8750;entryPerimeter=0;" target="CarView" value="view">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="310" y="560" />
+              <mxPoint x="310" y="440" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="1" source="CarController" style="endArrow=open;endFill=0;endSize=10;html=1;edgeStyle=none;rounded=0;labelBackgroundColor=#ffffff;fontSize=11;exitX=1.0000;exitY=0.4276;exitPerimeter=0;entryX=0.0000;entryY=0.4813;entryPerimeter=0;" target="Car" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="1" source="TimerListener" style="endArrow=open;endFill=0;endSize=10;html=1;edgeStyle=none;rounded=0;labelBackgroundColor=#ffffff;fontSize=11;exitX=0.5652;exitY=1.0000;exitPerimeter=0;entryX=0.5455;entryY=0.0000;entryPerimeter=0;" target="CarController" value="controller">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" edge="1" parent="1" source="CarView" style="startArrow=diamond;startFill=1;startSize=14;endArrow=none;html=1;edgeStyle=none;rounded=0;labelBackgroundColor=#ffffff;fontSize=11;exitX=0.5000;exitY=1.0000;exitPerimeter=0;entryX=0.4000;entryY=0.0000;entryPerimeter=0;" target="DrawPanel" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e15" edge="1" parent="1" source="DrawPanel" style="dashed=1;endArrow=open;endFill=0;endSize=10;html=1;edgeStyle=none;rounded=0;labelBackgroundColor=#ffffff;fontSize=11;exitX=0.5000;exitY=1.0000;exitPerimeter=0;entryX=0.6250;entryY=0.0000;entryPerimeter=0;" target="ImageLoader" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e16" edge="1" parent="1" source="DrawPanel" style="dashed=1;endArrow=open;endFill=0;endSize=10;html=1;edgeStyle=none;rounded=0;labelBackgroundColor=#ffffff;fontSize=11;exitX=0.8667;exitY=1.0000;exitPerimeter=0;entryX=0.0000;entryY=0.8289;entryPerimeter=0;" target="Car" value="reads (read only)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="300" y="880" />
+              <mxPoint x="1020" y="880" />
+              <mxPoint x="1020" y="780" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e17" edge="1" parent="1" source="xEZfAmA1ctW-_rGw1q3k-5" style="dashed=1;endArrow=open;endFill=0;endSize=10;html=1;edgeStyle=none;rounded=0;labelBackgroundColor=#ffffff;fontSize=11;exitX=0;exitY=0.75;entryX=0.8667;entryY=0.0000;entryPerimeter=0;exitDx=0;exitDy=0;" target="CarView" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="248" y="95" />
+            </Array>
+            <mxPoint x="780" y="103.71199999999999" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e18" edge="1" parent="1" source="xEZfAmA1ctW-_rGw1q3k-5" style="dashed=1;endArrow=open;endFill=0;endSize=10;html=1;edgeStyle=none;rounded=0;labelBackgroundColor=#ffffff;fontSize=11;exitX=0.25;exitY=1;entryX=0.7826;entryY=0.0000;entryPerimeter=0;exitDx=0;exitDy=0;" target="TimerListener" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="850" y="145" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e19" edge="1" parent="1" source="xEZfAmA1ctW-_rGw1q3k-5" style="dashed=1;endArrow=open;endFill=0;endSize=10;html=1;edgeStyle=none;rounded=0;labelBackgroundColor=#ffffff;fontSize=11;exitX=0.75;exitY=1;entryX=0.9697;entryY=0.0000;entryPerimeter=0;exitDx=0;exitDy=0;" target="CarController" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="940" y="145" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xEZfAmA1ctW-_rGw1q3k-5" parent="1" style="swimlane;swimlaneCorners=1;fontStyle=0;childLayout=stackLayout;horizontal=1;startSize=26;fillColor=#e1d5e7;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;strokeColor=#9673a6;" value="CarApplication" vertex="1">
+          <mxGeometry height="78" width="210" x="780" y="63" as="geometry" />
+        </mxCell>
+        <mxCell id="xEZfAmA1ctW-_rGw1q3k-6" parent="xEZfAmA1ctW-_rGw1q3k-5" style="text;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fillColor=#f5f5f5;fontColor=#333333;strokeColor=#666666;" value="-createCar(type: String) : Car" vertex="1">
+          <mxGeometry height="26" width="210" y="26" as="geometry" />
+        </mxCell>
+        <mxCell id="xEZfAmA1ctW-_rGw1q3k-7" parent="xEZfAmA1ctW-_rGw1q3k-5" style="text;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fillColor=#f5f5f5;fontColor=#333333;strokeColor=#666666;" value="+main()" vertex="1">
+          <mxGeometry height="26" width="210" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="xEZfAmA1ctW-_rGw1q3k-14" edge="1" parent="1" style="endArrow=block;dashed=1;endFill=0;endSize=12;html=1;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;curved=1;" value="">
+          <mxGeometry relative="1" width="160" as="geometry">
+            <mxPoint x="1520" y="660" as="sourcePoint" />
+            <mxPoint x="1680" y="660" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xEZfAmA1ctW-_rGw1q3k-15" edge="1" parent="1" source="xEZfAmA1ctW-_rGw1q3k-5" style="endArrow=block;dashed=1;endFill=0;endSize=12;html=1;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0;entryY=0;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;edgeStyle=orthogonalEdgeStyle;libavoidRouting=1;" target="Saab95" value="">
+          <mxGeometry relative="1" width="160" as="geometry">
+            <Array as="points">
+              <mxPoint x="1720" y="102" />
+              <mxPoint x="1720" y="950" />
+            </Array>
+            <mxPoint x="1180" y="660" as="sourcePoint" />
+            <mxPoint x="1340" y="660" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xEZfAmA1ctW-_rGw1q3k-17" edge="1" parent="1" source="xEZfAmA1ctW-_rGw1q3k-5" style="endArrow=block;dashed=1;endFill=0;endSize=12;html=1;rounded=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0.25;entryY=0;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;edgeStyle=orthogonalEdgeStyle;libavoidRouting=1;" target="Volvo240" value="">
+          <mxGeometry relative="1" width="160" as="geometry">
+            <Array as="points">
+              <mxPoint x="1025" y="102" />
+              <mxPoint x="1025" y="876" />
+              <mxPoint x="1120" y="876" />
+            </Array>
+            <mxPoint x="1180" y="660" as="sourcePoint" />
+            <mxPoint x="1340" y="660" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="xEZfAmA1ctW-_rGw1q3k-18" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=16;" value="Create" vertex="1">
+          <mxGeometry height="8" width="30" x="1670" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="xEZfAmA1ctW-_rGw1q3k-19" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=16;" value="Create" vertex="1">
+          <mxGeometry height="8" width="20" x="1060" y="910" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
