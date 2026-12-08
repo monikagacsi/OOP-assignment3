@@ -18,7 +18,7 @@ Right now there is no other place where the Observer principle would fit well. B
 
 ### *Factory method*
 
-We currently are not using the factory method, but there is a perfect place to use it, in CarApplication. Currently Volvo240 and Saab95 are created in CarApplication directly. Instead of rewriting the whole code or adding new files, we could simply introduce a new method outside of the main called CarFactory, which would handle a new car creation by Volvo and Saab. Both VolvoFactory and SaabFactory would implement CarFactory and CarApplication would call createCar(). The results would be sent to addCar().
+We currently are not using the factory method, but there is a perfect place to use it, in CarApplication. Currently Volvo240 and Saab95 are created in CarApplication directly. Instead of rewriting the whole code or adding new files, we could simply introduce a new method outside of the main called CarFactory, which would handle a new car creation by Volvo and Saab. It would implement CarFactory and CarApplication would call createCar(). The results would be sent to addCar().
 
 This would support the Open-Closed Principle. By introducing it, we would avoid changing our logic and simply add a new method to make it more reusable and understandable.
 
