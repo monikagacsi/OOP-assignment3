@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net">
   <diagram name="CarSim class diagram" id="carsim1">
-    <mxGraphModel dx="2754" dy="1677" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2200" pageHeight="1320" math="0" shadow="0">
+    <mxGraphModel dx="2242" dy="1365" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2200" pageHeight="1320" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -119,9 +119,6 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="e_view_listener" edge="1" parent="1" source="CarView" style="endArrow=open;endFill=0;endSize=10;html=1;rounded=0;labelBackgroundColor=#ffffff;fontSize=11;exitX=1;exitY=0.479;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.535;entryDx=0;entryDy=0;entryPerimeter=0;" target="ViewListener" value="listener">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="e_view_drawpanel" edge="1" parent="1" source="CarView" style="startArrow=diamond;startFill=1;startSize=14;endArrow=none;html=1;rounded=0;exitX=0.8;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.8;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;" target="DrawPanel" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="e_timer_ctrl" edge="1" parent="1" source="TimerListener" style="endArrow=open;endFill=0;endSize=10;html=1;rounded=0;labelBackgroundColor=#ffffff;fontSize=11;exitX=1;exitY=0.296;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.294;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;" target="CarController" value="">
@@ -244,6 +241,12 @@
           <mxGeometry height="50" relative="1" width="50" as="geometry">
             <mxPoint x="1420" y="540" as="sourcePoint" />
             <mxPoint x="1470" y="490" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="uHCsB98kIDuyUZ0d3Ds_-2" edge="1" parent="1" source="CarView" style="endArrow=open;html=1;endSize=12;startArrow=diamondThin;startSize=14;startFill=1;edgeStyle=orthogonalEdgeStyle;align=left;verticalAlign=bottom;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0.828;entryY=0.017;entryDx=0;entryDy=0;entryPerimeter=0;exitX=0.828;exitY=1.003;exitDx=0;exitDy=0;exitPerimeter=0;" target="DrawPanel" value="">
+          <mxGeometry relative="1" x="-1" y="3" as="geometry">
+            <mxPoint x="290" y="505" as="sourcePoint" />
+            <mxPoint x="450" y="505" as="targetPoint" />
           </mxGeometry>
         </mxCell>
       </root>
