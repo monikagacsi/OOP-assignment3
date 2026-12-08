@@ -14,7 +14,6 @@
 
 ## What can be still improved to have MVC?
 - `CarController.checkBoundary` it should might be in `Car`
-- `DrawPanel` keeps its own `carPoints`, which `TimerListener` copies from `Car` every tick -> view should be handed the cars and draw them
 - **`TimerListener` does more than tick.** It advances the model, copies positions into the view (rounding, `refresh()`), and knows `CarController`, `CarView` and `Car`. It should only call `controller.tick()`
 - listeners call `movable.gas(gasAmount / 100.0)`: the view converts the scale and calls the controller directly -> it t should just get the values, and the `CarController` should convert the numbers
 - new interface `ViewListener`, that `Carcontroller` can implement to convert gas, turbocheck, tick etc.

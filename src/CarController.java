@@ -1,11 +1,14 @@
-public class CarController implements Movable,Turbo{
+public class CarController implements ViewListener{
     private final CarModel model;
+    private final CarFactory factory;
 
-    public CarController(CarModel model) {
+    public CarController(CarModel model, CarFactory factory) {
         this.model = model;
+        this.factory = factory;
+
     }
 
-    @Override
+
     public void move() { model.moveCars(); }
 
     @Override
@@ -31,5 +34,11 @@ public class CarController implements Movable,Turbo{
 
     @Override
     public void setTurboOff() { model.setTurboOff(); }
+
+    @Override
+    public void addCar(String type) { model.addCarAtStart(factory.create(type)); }
+
+    @Override
+    public void removeCar(String type) { model.removeLastCarOfType(type); }
 }
 

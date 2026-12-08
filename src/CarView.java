@@ -1,24 +1,23 @@
 import javax.swing.*;
 import java.awt.*;
+import java.util.HashMap;
 import java.util.List;
-
-/*
- The window of the MVC pattern: draw panel, spinners and buttons.
-  depends on the Movable and Turbo interfaces, and observes CarModel for updates
- */
+import java.util.Map;
 
 public class CarView extends JFrame implements CarObserver {
     public static final int X = 800;
     public static final int Y = 800;
+    private static final int FLEET_HEIGHT = 50;
 
-    private final Movable movable;
-    private final Turbo turbo;
+    private final ViewListener listener;
     private final CarModel model;
+    private final List<String> carTypes;
 
     private final DrawPanel drawPanel = new DrawPanel(X, Y - 240);
 
     private final JPanel controlPanel = new JPanel();
     private final JPanel gasPanel = new JPanel();
+    private final JPanel fleetPanel = new JPanel();
 
     private int gasAmount = 50;
     private int brakeAmount = 50;
@@ -38,21 +37,31 @@ public class CarView extends JFrame implements CarObserver {
     JButton startButton = new JButton("Start all cars");
     JButton stopButton = new JButton("Stop all cars");
 
+    // add/remove car, one set per car type
+    private final Map<String, JLabel> countLabels = new HashMap<>();
+    private final Map<String, JButton> addCarButtons = new HashMap<>();
+    private final Map<String, JButton> removeCarButtons = new HashMap<>();
+
     // constructor
-    public CarView(String framename, Movable movable, Turbo turbo, CarModel model) {
+    public CarView(String framename, ViewListener listener, CarModel model, List<String> carTypes) {
         super(framename);
-        this.movable = movable;
-        this.turbo = turbo;
+        this.listener = listener;
         this.model = model;
+        this.carTypes = carTypes;
 
         initComponents();
-        update();
+        carsChanged();
     }
 
     @Override
-    public void update() {
-        List<Car> cars = model.getCars();
-        drawPanel.setCars(cars);
+    public void carsChanged() {
+        drawPanel.setCars(model.getCars());
+
+        for (String type : carTypes) {
+            countLabels.get(type).setText(type + ": " + model.countOfType(type));
+            addCarButtons.get(type).setEnabled(model.canAddCar());
+            removeCarButtons.get(type).setEnabled(model.canRemoveCar(type));
+        }
     }
 
     private void initComponents() {
@@ -62,7 +71,7 @@ public class CarView extends JFrame implements CarObserver {
     }
 
     private void initLayout() {
-        setPreferredSize(new Dimension(X, Y));
+        setPreferredSize(new Dimension(X, Y + FLEET_HEIGHT));
         setLayout(new FlowLayout(FlowLayout.LEFT, 0, 0));
 
         add(drawPanel);
@@ -96,6 +105,22 @@ public class CarView extends JFrame implements CarObserver {
         stopButton.setForeground(Color.black);
         stopButton.setPreferredSize(new Dimension(X / 5 - 15, 200));
         add(stopButton);
+
+        fleetPanel.setLayout(new FlowLayout(FlowLayout.LEFT, 15, 5));
+        fleetPanel.setPreferredSize(new Dimension(X, FLEET_HEIGHT));
+        for (String type : carTypes) {
+            JLabel label = new JLabel(type);
+            JButton addButton = new JButton("Add");
+            JButton removeButton = new JButton("Remove");
+            countLabels.put(type, label);
+            addCarButtons.put(type, addButton);
+            removeCarButtons.put(type, removeButton);
+
+            fleetPanel.add(label);
+            fleetPanel.add(addButton);
+            fleetPanel.add(removeButton);
+        }
+        add(fleetPanel);
     }
 
     private JSpinner createSpinner(int initial) {
@@ -107,15 +132,20 @@ public class CarView extends JFrame implements CarObserver {
         brakeSpinner.addChangeListener(e -> brakeAmount = (int) brakeSpinner.getValue());
 
         //spinner has values 0-100
-        gasButton.addActionListener(e -> movable.gas(gasAmount / 100.0));
-        brakeButton.addActionListener(e -> movable.brake(brakeAmount / 100.0));
-        leftButton.addActionListener(e -> movable.turnLeft());
-        rightButton.addActionListener(e -> movable.turnRight());
-        startButton.addActionListener(e -> movable.startEngine());
-        stopButton.addActionListener(e -> movable.stopEngine());
+        gasButton.addActionListener(e -> listener.gas(gasAmount / 100.0));
+        brakeButton.addActionListener(e -> listener.brake(brakeAmount / 100.0));
+        leftButton.addActionListener(e -> listener.turnLeft());
+        rightButton.addActionListener(e -> listener.turnRight());
+        startButton.addActionListener(e -> listener.startEngine());
+        stopButton.addActionListener(e -> listener.stopEngine());
 
-        turboOnButton.addActionListener(e -> turbo.setTurboOn());
-        turboOffButton.addActionListener(e -> turbo.setTurboOff());
+        turboOnButton.addActionListener(e -> listener.setTurboOn());
+        turboOffButton.addActionListener(e -> listener.setTurboOff());
+
+        for (String type : carTypes) {
+            addCarButtons.get(type).addActionListener(e -> listener.addCar(type));
+            removeCarButtons.get(type).addActionListener(e -> listener.removeCar(type));
+        }
     }
 
     private void initWindow() {

@@ -1,7 +1,7 @@
 import java.awt.*;
 
 /*
-superclass for all class, holds shared methods and attributes. The subclasses (Saab and Volvo) ony change what is specific for them.
+superclass for all cars, holds shared methods and attributes. The subclasses (Saab and Volvo) ony change what is specific for them.
  */
 
 public abstract class Car implements Movable{

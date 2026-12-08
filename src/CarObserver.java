@@ -1,3 +1,3 @@
 public interface CarObserver {
-    void update();
+    void carsChanged();
 }

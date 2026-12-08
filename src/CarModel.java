@@ -5,6 +5,8 @@ import java.util.function.Consumer;
 
 public class CarModel  {
     private static final int MAX_CARS = 10;
+    private static final int MIN_PER_TYPE = 1;
+    private static final int START_ROW_HEIGHT = 55; //new cars start added so they don't overlap
 
     private final ArrayList<Car> cars = new ArrayList<>();
     private final List<CarObserver> observers = new ArrayList<>();
@@ -16,6 +18,40 @@ public class CarModel  {
         cars.add(car);
         notifyObservers();
         return true;
+    }
+    public boolean canAddCar() {
+        return cars.size() < MAX_CARS;
+    }
+
+    public boolean canRemoveCar(String type) {
+        return countOfType(type) > MIN_PER_TYPE;
+    }
+
+    public int countOfType(String type) {
+        int n = 0;
+        for (Car car : cars) {
+            if (car.getModelName().equals(type)) { n++; }
+        }
+        return n;
+    }
+    public boolean addCarAtStart(Car car) {
+        if (car == null || !canAddCar()) {
+            return false;
+        }
+        car.setPosition(0, cars.size() * START_ROW_HEIGHT);
+        return addCar(car);
+    }
+
+    public boolean removeLastCarOfType(String type) {
+        if (!canRemoveCar(type)) {
+            return false;
+        }
+        for (int i = cars.size() - 1; i >= 0; i--) {
+            if (cars.get(i).getModelName().equals(type)) {
+                return removeCar(cars.get(i));
+            }
+        }
+        return false;
     }
 
     public boolean removeCar(Car car) {
@@ -46,7 +82,7 @@ public class CarModel  {
     }
     public void notifyObservers() {
         for (CarObserver observer : observers) {
-            observer.update();
+            observer.carsChanged();
         }
     }
     // Boundary and movement handling
@@ -99,7 +135,7 @@ public class CarModel  {
         for (Car car : cars) { car.stopEngine(); }
     }
 
-    // Turbo: only cars implementing Turbo can use it
+    // only cars implement Turbo can use it
     public void setTurboOn() {
         for (Car car : cars) {
             if (car instanceof Turbo turbo) { turbo.setTurboOn(); }
