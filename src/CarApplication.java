@@ -1,4 +1,3 @@
-import java.awt.Dimension;
 void main() {
 
     CarFactory factory = new CarFactory();

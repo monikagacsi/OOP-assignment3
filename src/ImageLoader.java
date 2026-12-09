@@ -4,7 +4,7 @@ import java.io.IOException;
 import javax.imageio.ImageIO;
 
 
-// Only responsibility: turn a model name into an image
+//responsibility: turn a model name into an image
 
 public class ImageLoader {
 
